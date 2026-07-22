@@ -157,12 +157,14 @@ Kali Linux:       192.168.56.104
 
 ## Implemented Detection Use Cases
 
-| Detection | Sysmon Event ID | MITRE ATT&CK | Status |
-|---|---:|---|---|
-| Whoami Execution | 1 | T1033 — System Owner/User Discovery | Validated |
-| Registry Run Key Modification | 13 | T1547.001 — Registry Run Keys / Startup Folder | Validated |
-| PowerShell DNS Query | 22 | T1071.004 — Application Layer Protocol: DNS | Validated |
-| PowerShell Network Connection | 3 | T1071 — Application Layer Protocol | Validated |
+| Detection | Sysmon Event ID | MITRE ATT&CK | SPL Status | Sigma Status |
+|---|---:|---|---|---|
+| Whoami Execution | 1 | T1033 — System Owner/User Discovery | Validated | Planned |
+| Registry Run Key Modification | 13 | T1547.001 — Registry Run Keys / Startup Folder | Validated | Planned |
+| PowerShell DNS Query | 22 | T1071.004 — Application Layer Protocol: DNS | Validated | Planned |
+| PowerShell Network Connection | 3 | T1071 — Application Layer Protocol | Validated | Planned |
+
+All four detections are implemented and validated as SPL searches with scheduled Splunk alerts. Sigma-format equivalents are planned but not yet written — see `sigma/README.md` for current status.
 
 ## Tools Used
 
@@ -271,14 +273,17 @@ Completed:
 - Sysmon integration
 - Universal Forwarder
 - Log collection
-- Detection rules
+- Detection rules (SPL)
 - Alert validation
 - MITRE ATT&CK mapping
 - Threat hunting documentation
 - Incident response workflow
 - Validation reports
 - Screenshot evidence
-- Sigma rules for the four core detections
+
+Planned, not yet complete:
+
+- Sigma rules for the four core detections (file stubs exist in `sigma/windows/`, logic not yet written — see `sigma/README.md`)
 
 ## Future Improvements
 

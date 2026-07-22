@@ -8,7 +8,7 @@ Security Home Lab — Blue Team Detection Engineering Portfolio
 
 ## 1. Project Overview
 
-This project is a complete Windows Security Home Lab designed to demonstrate practical Blue Team, SOC Analyst, and Detection Engineering skills.
+This project is a Windows Security Home Lab designed to demonstrate practical Blue Team, SOC Analyst, and Detection Engineering skills.
 
 The project simulates a small enterprise security monitoring environment where endpoint telemetry is collected, forwarded to a SIEM platform, analyzed through detection rules, mapped to MITRE ATT&CK techniques, investigated through SOC workflows, and documented.
 
@@ -58,7 +58,7 @@ The final result should represent a professional Detection Engineer portfolio pr
 Status:
 
 ```text
-COMPLETED CORE IMPLEMENTATION
+CORE SPL DETECTIONS COMPLETE — SIGMA COVERAGE PLANNED
 ```
 
 Completed:
@@ -70,7 +70,7 @@ Completed:
 - [x] Splunk Universal Forwarder
 - [x] Windows Event Collection
 - [x] Sysmon telemetry collection
-- [x] Detection development
+- [x] Detection development (SPL)
 - [x] SPL queries
 - [x] Alert validation
 - [x] MITRE ATT&CK mapping
@@ -81,17 +81,27 @@ Completed:
 - [x] Sysmon validation report
 - [x] Splunk validation report
 - [x] Alert validation report
-- [x] Sigma rules for the four core detections
 
-Future development:
+Not yet done (tracked honestly, not marked complete until true):
 
-- Additional detections
+- [ ] Sigma rules for the four core detections — file stubs exist in `sigma/windows/`, logic not yet written
+- [ ] `SECURITY.md` — currently empty
+- [ ] `splunk/` config files (`inputs.conf`, `props.conf`, `transforms.conf`, `saved-searches.md`, `README.md`, `dashboards/security-overview.md`) — currently empty
+- [ ] `sysmon/event-id-reference.md` — currently empty
+- [ ] `threat-hunting/hunt-queries.md` — currently empty
+- [ ] `sigma/windows/future-rules.md` — currently empty
+- [ ] `LICENSE` — placeholder text only, needs year + copyright holder
+
+Future development (beyond current scope):
+
+- Additional detections (e.g. T1059.001 PowerShell obfuscation, scheduled tasks, LSASS access)
 - More MITRE ATT&CK coverage
 - Automated enrichment
 - SOAR simulation
 - Advanced dashboards
 - Additional endpoints
 - Active Directory integration
+- Broader Sysmon config (file creation, image load, noise-reduction exclusions) — current config is intentionally narrow (3 process names) and should be documented as a known limitation, not the final state
 
 ## 4. Lab Architecture
 
@@ -152,17 +162,18 @@ windows
 
 Purpose:
 
-Provide advanced endpoint telemetry.
+Provide endpoint telemetry for the four implemented detections.
 
-Important events:
+Current scope (intentionally narrow — see Section 3):
 
-| Event ID | Description |
-|---:|---|
-| 1 | Process Creation |
-| 3 | Network Connection |
-| 11 | File Creation |
-| 13 | Registry Modification |
-| 22 | DNS Query |
+| Event ID | Description | Currently Filtered To |
+|---:|---|---|
+| 1 | Process Creation | powershell.exe, cmd.exe, whoami.exe |
+| 3 | Network Connection | powershell.exe |
+| 13 | Registry Modification | \CurrentVersion\Run keys |
+| 22 | DNS Query | powershell.exe |
+
+Not yet enabled: file creation (11), image/DLL load, process access (e.g. LSASS), broader process coverage.
 
 ### Kali Linux
 
@@ -189,12 +200,14 @@ Practiced skills:
 
 ## 6. Implemented Detection Use Cases
 
-| Detection | Objective | Sysmon Event ID | MITRE ATT&CK | Severity |
-|---|---|---:|---|---|
-| Whoami Execution | Detect user discovery activity | 1 | T1033 | Low |
-| Registry Run Key Modification | Detect persistence through Run Keys | 13 | T1547.001 | Medium |
-| PowerShell DNS Query | Detect PowerShell-generated DNS activity | 22 | T1071.004 | Medium |
-| PowerShell Network Connection | Detect PowerShell outbound communication | 3 | T1071 | Medium |
+| Detection | Objective | Sysmon Event ID | MITRE ATT&CK | Severity | Sigma Rule |
+|---|---|---:|---|---|---|
+| Whoami Execution | Detect user discovery activity | 1 | T1033 | Low | Planned |
+| Registry Run Key Modification | Detect persistence through Run Keys | 13 | T1547.001 | Medium | Planned |
+| PowerShell DNS Query | Detect PowerShell-generated DNS activity | 22 | T1071.004 | Medium | Planned |
+| PowerShell Network Connection | Detect PowerShell outbound communication | 3 | T1071 | Medium | Planned |
+
+All four are validated end-to-end at the SPL layer (see `reports/`). Sigma equivalents are not yet written — do not describe them as complete in README, CHANGELOG, or elsewhere until the logic in `sigma/windows/*.yml` is actually implemented and validated.
 
 ## 7. Detection Engineering Workflow
 
@@ -211,6 +224,7 @@ Every detection follows this process:
 8. Capture evidence
 9. Document results
 10. Improve tuning
+11. (Planned) Port to Sigma and validate conversion
 ```
 
 ## 8. Repository Structure
@@ -262,6 +276,7 @@ Avoid:
 - Missing cleanup steps
 - Missing evidence links
 - Duplicated documentation without a clear purpose
+- **Marking anything "Completed" that has not been implemented and validated** — a status claim in README/PROJECT.md/CHANGELOG must match the actual file content, not the intended end state
 
 ## 10. Detection Documentation Standard
 
@@ -340,7 +355,7 @@ Future additions may include:
 
 ## 13. Threat Hunting Capability
 
-Current hunts:
+Current hunts (documented in `docs/09-threat-hunting-queries.md`):
 
 - Suspicious PowerShell
 - Encoded commands
@@ -349,6 +364,8 @@ Current hunts:
 - Registry persistence
 - Rare processes
 - File creation
+
+Note: `threat-hunting/hunt-queries.md` is currently empty and should either be populated with the queries above or removed to avoid an empty, misleading file.
 
 ```text
 Hypothesis
@@ -426,6 +443,8 @@ The repository contains three validation layers:
 
 These reports replace the old generic `reports/validation-results.md`.
 
+Evidence screenshots referenced by these reports must be present in `screenshots/` in any published copy of the repository — a report that cites a screenshot path which does not exist undermines the validation claim.
+
 ## 16. Claude Working Instructions
 
 When modifying this project:
@@ -440,6 +459,8 @@ When modifying this project:
 8. Use the three current validation reports according to their scope.
 9. Keep private or environment-specific material out of public folders.
 10. Update `CHANGELOG.md` after meaningful project changes.
+11. Never mark a feature "Completed" in README.md, PROJECT.md, or CHANGELOG.md unless the corresponding file actually contains working, validated content — check the file, not just the intent, before updating status.
+12. Do not leave tracked files empty; either populate them or remove them from the repository structure.
 
 Use the following folders according to purpose:
 
@@ -474,4 +495,4 @@ Incident Response
 Documentation
 ```
 
-The final objective is a complete Blue Team Detection Engineering portfolio demonstrating practical cybersecurity skills.
+The final objective is a complete Blue Team Detection Engineering portfolio demonstrating practical cybersecurity skills — with status claims that are always accurate to the current state of the repository.

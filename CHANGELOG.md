@@ -24,7 +24,7 @@ Splunk Universal Forwarder configuration
 
 Windows and Sysmon log ingestion into index=windows
 
-Four validated detection use cases:
+Four validated detection use cases (SPL):
 
 Whoami Execution
 
@@ -54,8 +54,6 @@ Sysmon configuration and deployment documentation
 
 Splunk configuration documentation
 
-Sigma rules for all four core detections
-
 Architecture, installation, Sysmon, Splunk, and alert screenshots
 
 Sysmon telemetry validation report
@@ -69,6 +67,8 @@ SECURITY.md
 PROJECT.md
 
 Public repository structure and .gitignore
+
+Sigma rule file stubs for the four core detections (structure and naming only — logic not yet implemented, see sigma/README.md)
 
 Changed
 
@@ -93,3 +93,5 @@ Validation Status
 Sysmon Telemetry Validation                 PASS
 Splunk Ingestion and Detection Validation  PASS
 Scheduled Alert Validation                 PASS
+
+Sigma rule implementation                  PLANNED, NOT YET VALIDATED
