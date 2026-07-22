@@ -1,33 +1,36 @@
-# 04 – Lessons Learned
-
-> Diese Datei nach Abschluss des Labs ausfüllen – zeigt im Portfolio, dass du reflektierst und nicht nur Anleitungen abarbeitest.
+# 04 -- Lessons Learned
 
 ## Was hat funktioniert?
 
-- [ ] Log-Forwarding vom Windows-Client
-- [ ] Sysmon-Events in Splunk sichtbar
-- [ ] Detection 1: ...
-- [ ] Detection 2: ...
-- [ ] Detection 3: ...
+-   Windows 11 Endpoint Monitoring
+-   Sysmon Integration
+-   Splunk Forwarding
+-   Detection Engineering Workflow
+-   MITRE ATT&CK Mapping
 
-## Welche Probleme sind aufgetreten?
+## Herausforderungen
 
-_(z.B. Forwarder verbindet nicht, Sourcetype falsch erkannt, Zeitzonen-Probleme, etc.)_
+### Event Collection
 
--
+Problem: Erste Validierung der richtigen Sysmon Events.
 
-## Was würde ich beim nächsten Mal anders machen?
+Lösung: Events einzeln erzeugt und in Splunk geprüft.
 
--
+### Detection Tuning
 
-## Nächste Schritte / Ausbaustufen
+Problem: Generische Events erzeugen viele Treffer.
 
-- [ ] Linux-Host mit auditd/Sysmon-for-Linux ergänzen
-- [ ] Firewall-/DNS-Logs hinzufügen
-- [ ] Automatisiertes Alerting testen (z.B. via Splunk-Upgrade auf Trial/Enterprise oder externem Cron-Script + Splunk REST API)
-- [ ] Ransomware-Simulation (Dateiverschlüsselung mit Testdaten) + Detection auf Mass File Modification
-- [ ] MITRE ATT&CK Navigator Heatmap der abgedeckten Techniken erstellen
+Lösung: Detection Logic mit relevanten Feldern eingeschränkt.
 
-## Zusammenfassung (2–3 Sätze)
+## Erkenntnisse
 
--
+-   Telemetriequalität entscheidet über Detection Qualität
+-   Sysmon liefert wichtige Endpoint-Daten
+-   End-to-end Tests sind notwendig
+-   Dokumentation ist Teil des Detection Engineering Prozesses
+
+## Nächste Schritte
+
+-   Sigma Rules erstellen
+-   Splunk Dashboards hinzufügen
+-   Weitere MITRE Techniques abdecken

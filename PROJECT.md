@@ -6,42 +6,38 @@
 
 Security Home Lab — Blue Team Detection Engineering Portfolio
 
----
-
-# 1. Project Overview
+## 1. Project Overview
 
 This project is a complete Windows Security Home Lab designed to demonstrate practical Blue Team, SOC Analyst, and Detection Engineering skills.
 
 The project simulates a small enterprise security monitoring environment where endpoint telemetry is collected, forwarded to a SIEM platform, analyzed through detection rules, mapped to MITRE ATT&CK techniques, investigated through SOC workflows, and documented.
 
-The project lifecycle:
-
+```text
 Endpoint Activity
-|
-|
+        |
+        v
 Telemetry Collection
-|
-|
+        |
+        v
 SIEM Ingestion
-|
-|
+        |
+        v
 Detection Engineering
-|
-|
+        |
+        v
 Alert Generation
-|
-|
+        |
+        v
 Investigation
-|
-|
+        |
+        v
 Threat Hunting
-|
-|
+        |
+        v
 Continuous Improvement
+```
 
----
-
-# 2. Main Project Goal
+## 2. Main Project Goal
 
 The goal is to build a reproducible security monitoring environment demonstrating:
 
@@ -53,94 +49,83 @@ The goal is to build a reproducible security monitoring environment demonstratin
 - MITRE ATT&CK mapping
 - Threat hunting methodology
 - Incident response documentation
+- Virtual machine deployment and management
 
 The final result should represent a professional Detection Engineer portfolio project.
 
----
-
-# 3. Current Project Status
+## 3. Current Project Status
 
 Status:
 
+```text
 COMPLETED CORE IMPLEMENTATION
+```
 
 Completed:
 
-[x] Virtual lab infrastructure
-
-[x] Windows 11 endpoint
-
-[x] Splunk Enterprise server
-
-[x] Sysmon installation
-
-[x] Splunk Universal Forwarder
-
-[x] Windows Event Collection
-
-[x] Sysmon telemetry collection
-
-[x] Detection development
-
-[x] SPL queries
-
-[x] Alert validation
-
-[x] MITRE ATT&CK mapping
-
-[x] Threat hunting documentation
-
-[x] Incident response workflow
-
-[x] Security dashboard design
-
-[x] Evidence documentation
-
+- [x] Virtual lab infrastructure
+- [x] Windows 11 endpoint
+- [x] Splunk Enterprise server
+- [x] Sysmon installation and configuration
+- [x] Splunk Universal Forwarder
+- [x] Windows Event Collection
+- [x] Sysmon telemetry collection
+- [x] Detection development
+- [x] SPL queries
+- [x] Alert validation
+- [x] MITRE ATT&CK mapping
+- [x] Threat hunting documentation
+- [x] Incident response workflow
+- [x] Security dashboard design
+- [x] Evidence documentation
+- [x] Sysmon validation report
+- [x] Splunk validation report
+- [x] Alert validation report
+- [x] Sigma rules for the four core detections
 
 Future development:
 
 - Additional detections
-- Sigma rules
 - More MITRE ATT&CK coverage
 - Automated enrichment
 - SOAR simulation
 - Advanced dashboards
+- Additional endpoints
+- Active Directory integration
 
----
+## 4. Lab Architecture
 
-# 4. Lab Architecture
-
-## Logical Architecture
-
+```text
 Windows 11 Endpoint
-|
-|
-Sysmon
-|
-|
+        |
+        v
+      Sysmon
+        |
+        v
 Splunk Universal Forwarder
-|
-|
+        |
+        v
 Splunk Enterprise
-|
-|
-index=windows
-|
-|
+        |
+        v
+ index=windows
+        |
+        v
 Detection Rules
-|
-|
+        |
+        v
 Alerts
+```
 
----
+## 5. Infrastructure Components
 
-# 5. Infrastructure Components
-
-## Windows Endpoint
+### Windows Endpoint
 
 Purpose:
 
-Security telemetry generation.
+- Generate controlled security activity
+- Provide endpoint telemetry
+- Support validation scenarios
 
 Components:
 
@@ -148,425 +133,212 @@ Components:
 - Sysmon
 - Splunk Universal Forwarder
 
-
-Role:
-
-- Generate security events
-- Execute validation scenarios
-- Provide endpoint telemetry
-
-
----
-
-## Splunk Enterprise Server
+### Splunk Enterprise Server
 
 Purpose:
 
-Central SIEM platform.
-
-Functions:
-
-- Log ingestion
-- Searching
-- SPL queries
-- Detection alerts
+- Central log ingestion
+- SPL search and analysis
+- Scheduled detection alerts
 - Dashboard visualization
-
 
 Index:
 
-```
-
+```text
 windows
-
 ```
 
----
-
-## Sysmon
+### Sysmon
 
 Purpose:
 
-Advanced endpoint telemetry.
+Provide advanced endpoint telemetry.
 
 Important events:
 
 | Event ID | Description |
-|-|-|
+|---:|---|
 | 1 | Process Creation |
 | 3 | Network Connection |
 | 11 | File Creation |
 | 13 | Registry Modification |
 | 22 | DNS Query |
 
----
-
-## Kali Linux
+### Kali Linux
 
 Purpose:
-
-Security testing environment.
-
-Functions:
 
 - Network validation
-- Security simulations
-- Controlled testing
+- Controlled security simulations
+- Isolated testing
 
----
+### Virtualization
 
-# 6. Implemented Detection Use Cases
+Platform:
 
-## Detection 01 — Whoami Execution
+- Oracle VirtualBox
 
-Purpose:
+Practiced skills:
 
-Detect user discovery activity.
+- VM creation and resource allocation
+- NAT and host-only networking
+- Static IP planning
+- Snapshot management
+- Multi-OS lab administration
+- Safe rollback and recovery
 
-Telemetry:
+## 6. Implemented Detection Use Cases
 
-Sysmon Event ID 1
+| Detection | Objective | Sysmon Event ID | MITRE ATT&CK | Severity |
+|---|---|---:|---|---|
+| Whoami Execution | Detect user discovery activity | 1 | T1033 | Low |
+| Registry Run Key Modification | Detect persistence through Run Keys | 13 | T1547.001 | Medium |
+| PowerShell DNS Query | Detect PowerShell-generated DNS activity | 22 | T1071.004 | Medium |
+| PowerShell Network Connection | Detect PowerShell outbound communication | 3 | T1071 | Medium |
 
-Detection:
-
-```
-
-whoami.exe execution
-
-```
-
-MITRE:
-
-```
-
-T1033
-System Owner/User Discovery
-
-```
-
-Severity:
-
-Low
-
-
----
-
-## Detection 02 — Registry Run Key Modification
-
-Purpose:
-
-Detect persistence attempts.
-
-Telemetry:
-
-Sysmon Event ID 13
-
-Monitoring:
-
-```
-
-HKCU\Software\Microsoft\Windows\CurrentVersion\Run
-
-HKLM\Software\Microsoft\Windows\CurrentVersion\Run
-
-```
-
-MITRE:
-
-```
-
-T1547.001
-Registry Run Keys / Startup Folder
-
-```
-
-Severity:
-
-Medium
-
-
----
-
-## Detection 03 — PowerShell DNS Query
-
-Purpose:
-
-Detect DNS communication generated by PowerShell.
-
-Telemetry:
-
-Sysmon Event ID 22
-
-
-MITRE:
-
-```
-
-T1071.004
-Application Layer Protocol: DNS
-
-```
-
-Severity:
-
-Medium
-
-
----
-
-## Detection 04 — PowerShell Network Connection
-
-Purpose:
-
-Detect PowerShell outbound communication.
-
-Telemetry:
-
-Sysmon Event ID 3
-
-
-MITRE:
-
-```
-
-T1071
-Application Layer Protocol
-
-```
-
-Severity:
-
-Medium
-
-
----
-
-# 7. Detection Engineering Workflow
+## 7. Detection Engineering Workflow
 
 Every detection follows this process:
 
+```text
+1. Generate controlled activity
+2. Confirm Sysmon telemetry
+3. Confirm Windows Event Log entry
+4. Confirm Splunk ingestion
+5. Build and validate SPL query
+6. Configure scheduled alert
+7. Map to MITRE ATT&CK
+8. Capture evidence
+9. Document results
+10. Improve tuning
 ```
 
-1. Create Activity
+## 8. Repository Structure
 
-   ```
-    |
-   ```
-
-2. Generate Telemetry
-
-   ```
-    |
-   ```
-
-3. Collect Event
-
-   ```
-    |
-   ```
-
-4. Create SPL Query
-
-   ```
-    |
-   ```
-
-5. Validate Detection
-
-   ```
-    |
-   ```
-
-6. Map MITRE Technique
-
-   ```
-    |
-   ```
-
-7. Document
-
-```
-
----
-
-# 8. Repository Structure
-
-Expected structure:
-
-```
-
+```text
 SECURITY-HOME-LAB
-
-|
-
 ├── README.md
-
-|
-
+├── PROJECT.md
+├── CHANGELOG.md
+├── SECURITY.md
+├── LICENSE
+├── .gitignore
 ├── docs/
-
-│
-├── 01-plan.md
-├── 02-architecture.md
-├── 03-setup-guide.md
-├── 03_2-setup-guide-detailed.md
-├── 04-lessons-learned.md
-├── 05-logbook.md
-├── 06-mitre-attack-mapping.md
-├── 07-detection-use-cases.md
-├── 08-incident-response-workflow.md
-├── 09-threat-hunting-queries.md
-├── 10-security-dashboard-design.md
-├── 11-security-control-matrix.md
-└── 12-project-evidence-index.md
-
 ├── detections/
-
-├── sysmon/
-
-├── splunk/
-
+│   ├── spl/
+│   └── windows/
+├── reports/
 ├── screenshots/
-
-├── threat-hunting/
-
-└── reports/
-
+│   ├── alerts/
+│   ├── architecture/
+│   ├── installation/
+│   ├── splunk/
+│   └── sysmon/
+├── sigma/
+├── splunk/
+├── sysmon/
+└── threat-hunting/
 ```
 
----
+## 9. Documentation Rules
 
-# 9. Documentation Rules
-
-When creating new documentation:
+When creating or modifying documentation:
 
 Use:
 
 - Markdown format
 - Clear headings
 - Tables where useful
-- Code blocks for commands
-- Security terminology
-- Professional SOC style
-
+- Code blocks for commands and queries
+- Professional SOC terminology
+- Evidence references
+- Explicit validation steps
 
 Avoid:
 
-- Casual language
+- Casual or vague language
 - Unexplained abbreviations
-- Missing validation steps
-- Missing evidence references
+- Unsupported claims
+- Missing cleanup steps
+- Missing evidence links
+- Duplicated documentation without a clear purpose
 
----
+## 10. Detection Documentation Standard
 
-# 10. Detection Documentation Standard
+Every new detection should include:
 
-Every new detection must include:
-
-```
-
+```text
 Detection Name
-
 Objective
-
 Attack Scenario
-
 Data Source
-
 Telemetry Source
-
 Detection Logic
-
 SPL Query
-
 MITRE ATT&CK Mapping
-
 Severity
-
 False Positives
-
 Validation Steps
-
 Investigation Guidance
-
+Evidence
+Cleanup
 ```
 
----
+## 11. Security Documentation Philosophy
 
-# 11. Security Documentation Philosophy
+The project follows this detection-engineering lifecycle:
 
-This project follows:
-
-Detection Engineering mindset:
-
-```
-
+```text
 Telemetry
-|
+    |
+    v
 Detection
-|
+    |
+    v
 Alert
-|
+    |
+    v
 Investigation
-|
+    |
+    v
 Response
-|
+    |
+    v
 Improvement
-
 ```
 
-Documentation is considered part of the engineering process.
+Documentation is part of the engineering process.
 
-Every technical implementation must have:
+Every technical implementation should include:
 
 - Explanation
 - Validation
 - Evidence
+- Limitations
 - Possible improvements
 
----
-
-# 12. MITRE ATT&CK Coverage
+## 12. MITRE ATT&CK Coverage
 
 Current techniques:
 
 | Technique | Name | Tactic |
-|-|-|-|
+|---|---|---|
 | T1033 | System Owner/User Discovery | Discovery |
-| T1547.001 | Registry Run Keys | Persistence |
+| T1547.001 | Registry Run Keys / Startup Folder | Persistence |
 | T1071 | Application Layer Protocol | Command and Control |
-| T1071.004 | DNS | Command and Control |
+| T1071.004 | Application Layer Protocol: DNS | Command and Control |
 
+Future additions may include:
 
-Future additions:
-
-## Execution
-
-- T1059.001 PowerShell
-- T1059.003 Windows Command Shell
-
-
-## Persistence
-
+- T1059.001 — PowerShell
+- T1059.003 — Windows Command Shell
 - Scheduled Tasks
 - Services
-- Startup Folder
-
-
-## Defense Evasion
-
 - PowerShell Obfuscation
 - Process Injection
+- LSASS Access Monitoring
 
-
-## Credential Access
-
-- LSASS Monitoring
-
-
----
-
-# 13. Threat Hunting Capability
+## 13. Threat Hunting Capability
 
 Current hunts:
 
@@ -578,158 +350,128 @@ Current hunts:
 - Rare processes
 - File creation
 
-
-Threat hunting workflow:
-
-```
-
+```text
 Hypothesis
-
-```
-|
-```
-
+    |
+    v
 SPL Query
-
-```
-|
-```
-
+    |
+    v
 Analysis
-
-```
-|
-```
-
+    |
+    v
 Validation
-
-```
-|
-```
-
+    |
+    v
 Detection Improvement
-
 ```
 
----
+## 14. Incident Response Workflow
 
-# 14. Incident Response Workflow
-
-The project uses:
-
-```
-
+```text
 Alert
-
-|
-
+    |
+    v
 Triage
-
-|
-
+    |
+    v
 Investigation
-
-|
-
+    |
+    v
 Evidence Collection
-
-|
-
+    |
+    v
 Containment Decision
-
-|
-
+    |
+    v
 Documentation
-
-|
-
+    |
+    v
 Improvement
-
 ```
 
----
-
-# 15. Evidence Requirements
+## 15. Evidence and Validation Requirements
 
 Evidence should include:
 
-## Splunk
+### Sysmon
 
-- Search results
-- Alerts
-- Reports
-
-
-## Sysmon
-
+- Service status
+- Active configuration
 - Event screenshots
-- Event XML
+- Required event fields
 
+### Splunk
 
-## Documentation
+- Index ingestion
+- Data-source overview
+- SPL detection results
+- Extracted fields
 
-- Detection explanation
-- MITRE mapping
-- Validation results
+### Alerts
 
+- Alert name
+- Enabled state
+- Schedule
+- Trigger condition
+- Trigger History or Triggered Alerts entry
 
----
+### Validation Reports
 
-# 16. Claude Working Instructions
+The repository contains three validation layers:
+
+- `reports/sysmon_validation-results.md`
+- `reports/splunk_validation-results.md`
+- `reports/alerts_validation-results.md`
+
+These reports replace the old generic `reports/validation-results.md`.
+
+## 16. Claude Working Instructions
 
 When modifying this project:
 
-Always:
+1. Preserve the existing architecture and naming conventions.
+2. Keep documentation professional and evidence-based.
+3. Add validation steps for technical changes.
+4. Reference MITRE ATT&CK where applicable.
+5. Prefer practical SOC and Detection Engineering examples.
+6. Avoid unnecessary complexity.
+7. Do not recreate `reports/validation-results.md`.
+8. Use the three current validation reports according to their scope.
+9. Keep private or environment-specific material out of public folders.
+10. Update `CHANGELOG.md` after meaningful project changes.
 
-1. Preserve existing architecture.
-2. Follow current naming conventions.
-3. Keep documentation professional.
-4. Add validation steps.
-5. Reference MITRE ATT&CK where applicable.
-6. Prefer practical SOC examples.
-7. Avoid unnecessary complexity.
+Use the following folders according to purpose:
 
-When creating files:
-
-Use:
-
-```
-
+```text
 docs/
 detections/
+reports/
+screenshots/
+sigma/
 splunk/
 sysmon/
-reports/
-
+threat-hunting/
 ```
 
-according to purpose.
+## 17. Project Identity
 
----
+This project represents:
 
-# 17. Project Identity
-
-This is not a simple home lab.
-
-It represents:
-
-```
-
+```text
+Virtualization
+        +
 Security Engineering
-+
+        +
 SIEM Operations
-+
+        +
 Detection Development
-+
+        +
 Threat Hunting
-+
+        +
 Incident Response
-+
+        +
 Documentation
-
 ```
 
-The final objective:
-
-A complete Blue Team Detection Engineering portfolio demonstrating practical cybersecurity skills.
-```
+The final objective is a complete Blue Team Detection Engineering portfolio demonstrating practical cybersecurity skills.

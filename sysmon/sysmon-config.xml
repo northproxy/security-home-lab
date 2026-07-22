@@ -1,0 +1,78 @@
+<Sysmon schemaversion="4.90">
+
+  <HashAlgorithms>
+    MD5,SHA256,IMPHASH
+  </HashAlgorithms>
+
+
+  <EventFiltering>
+
+
+    <!-- Process Creation -->
+    <!-- Sysmon Event ID 1 -->
+    <ProcessCreate onmatch="include">
+
+      <!-- PowerShell -->
+      <Image condition="end with">
+        \powershell.exe
+      </Image>
+
+      <!-- Command Prompt -->
+      <Image condition="end with">
+        \cmd.exe
+      </Image>
+
+      <!-- User discovery -->
+      <Image condition="end with">
+        \whoami.exe
+      </Image>
+
+    </ProcessCreate>
+
+
+
+    <!-- Network Connections -->
+    <!-- Sysmon Event ID 3 -->
+    <NetworkConnect onmatch="include">
+
+      <Image condition="end with">
+        \powershell.exe
+      </Image>
+
+    </NetworkConnect>
+
+
+
+    <!-- Registry Modification -->
+    <!-- Sysmon Event ID 13 -->
+    <RegistryEvent onmatch="include">
+
+
+      <TargetObject condition="contains">
+
+        \CurrentVersion\Run
+
+      </TargetObject>
+
+
+    </RegistryEvent>
+
+
+
+    <!-- DNS Query -->
+    <!-- Sysmon Event ID 22 -->
+    <DnsQuery onmatch="include">
+
+      <Image condition="end with">
+
+        \powershell.exe
+
+      </Image>
+
+
+    </DnsQuery>
+
+
+  </EventFiltering>
+
+</Sysmon>

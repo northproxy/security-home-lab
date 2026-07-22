@@ -1,82 +1,323 @@
-# Security Home Lab – SIEM Detection Lab mit Splunk Free
+# Security Home Lab — Detection Engineering Portfolio
 
-Ein kleines, praktisches Home-Lab zum Erlernen von SIEM-Grundlagen, Log-Sammlung und Detection Engineering – basierend auf **Splunk Free**.
+## Overview
 
-Ziel: Angriffe simulieren, Logs sammeln, in Splunk sichtbar machen und einfache Detections (Suchen/Dashboards) bauen – dokumentiert wie ein Mini-Projektbericht.
+This project is an educational Security Home Lab created to gain practical experience in:
 
----
+- Virtual machine deployment and management
+- Windows security monitoring
+- SIEM implementation
+- Endpoint telemetry collection
+- Detection engineering
+- Threat hunting
+- Incident response workflows
 
-## Scope
+The project simulates a small enterprise Blue Team environment where multiple virtual machines generate security telemetry, forward events to a SIEM platform, and support detection development.
 
-**In Scope**
-- Aufbau einer isolierten Lab-Umgebung (VMs, kein Zugriff aufs Heimnetz)
-- Splunk Free als zentrales Log-Ziel (Indexer + Search Head in einem)
-- Ein Windows-Client als "Opfer" mit Sysmon-Logging
-- Ein Kali-Linux-Host als "Angreifer"
-- Log-Forwarding via Splunk Universal Forwarder
-- 3–5 einfache Detection-Use-Cases (SPL-Suchen), gemappt auf MITRE ATT&CK
-- Dokumentation des kompletten Ablaufs inkl. Screenshots
+The main goal was to understand the complete security monitoring lifecycle:
 
-**Out of Scope**
-- Produktions- oder Enterprise-Security-Setup
-- Splunk Enterprise Security (SIEM-App) – nicht in Splunk Free enthalten
-- Automatisierte Alerting/Scheduled Searches (in Splunk Free **nicht** verfügbar, siehe Limitierungen)
-- Internet-exponierte Systeme
-
----
-
-## Splunk Free – wichtige Limitierungen
-
-| Einschränkung | Auswirkung im Lab |
-|---|---|
-| Max. 500 MB Indexierung/Tag | Für ein Home-Lab locker ausreichend |
-| Keine Scheduled Searches / Alerts | Detections werden manuell per Suche ausgeführt statt automatisch zu alarmieren |
-| Keine Benutzerverwaltung/Rollen | Nur 1 Admin-User, kein Multi-User-Setup |
-| Kein verteiltes Suchen (Search Head Clustering) | Single-Instance-Setup reicht |
-
-Das ist für ein Lernprojekt völlig ausreichend und bewusst gewählt, um kostenlos zu bleiben.
-
----
-
-## Repo-Struktur
-
-```
-security-home-lab/
-├── README.md                  ← diese Datei
-├── docs/
-│   ├── 01-plan.md             ← Zielsetzung, Threat Model, Anforderungen
-│   ├── 02-architektur.md      ← Netzwerk-/VM-Diagramm, Komponenten
-│   ├── 03-setup-guide.md      ← Schritt-für-Schritt-Aufbau
-│   └── 04-lessons-learned.md  ← Ergebnisse, Probleme, nächste Schritte
-├── detections/
-│   └── spl-queries.md         ← fertige SPL-Suchen + MITRE-ATT&CK-Mapping
-├── screenshots/                ← Belege (Splunk-Dashboards, Angriffe etc.)
-└── .gitignore
+```text
+Virtual Infrastructure
+        |
+        v
+Endpoint Deployment
+        |
+        v
+Telemetry Collection
+        |
+        v
+SIEM Analysis
+        |
+        v
+Detection Engineering
+        |
+        v
+Incident Investigation
+        |
+        v
+Continuous Improvement
 ```
 
----
+## Learning Objectives
 
-## Quick Start
+During this project, practical experience was gained with:
 
-1. Lies [`docs/01-plan.md`](docs/01-plan.md) für den Kontext
-2. Baue die Umgebung nach [`docs/02-architektur.md`](docs/02-architektur.md) auf
-3. Folge [`docs/03-setup-guide.md`](docs/03-setup-guide.md) Schritt für Schritt
-4. Teste die Detections aus [`detections/spl-queries.md`](detections/spl-queries.md)
-5. Dokumentiere deine Ergebnisse in `docs/04-lessons-learned.md`
+### Virtualization and Infrastructure
 
----
+- Creating and managing virtual machines
+- Configuring isolated lab networks
+- Working with VM snapshots
+- Managing multiple operating systems
+- Designing a reproducible security testing environment
 
-## Verwendete Tools
+Technologies:
 
-- **VirtualBox / VMware** – Virtualisierung
-- **Splunk Free** – SIEM / Log-Analyse
-- **Splunk Universal Forwarder** – Log-Transport
-- **Sysmon** – erweiterte Windows-Telemetrie
-- **Kali Linux** – Angriffssimulation
-- **Atomic Red Team** (optional) – standardisierte, MITRE-ATT&CK-gemappte Angriffstests
+- Oracle VirtualBox
+- Windows 11 virtual machine
+- Ubuntu Server virtual machine
+- Kali Linux virtual machine
 
----
+### Windows Security Monitoring
 
-## Lizenz / Haftungsausschluss
+Experience gained with:
 
-Nur für Lern- und Demonstrationszwecke im eigenen, isolierten Netzwerk. Keine Angriffe gegen Systeme durchführen, für die keine ausdrückliche Erlaubnis besteht.
+- Windows Event Logs
+- Sysmon installation and configuration
+- Process monitoring
+- Registry monitoring
+- Network activity monitoring
+- DNS telemetry analysis
+
+### SIEM Engineering
+
+Practical experience with:
+
+- Splunk Enterprise deployment
+- Splunk Universal Forwarder configuration
+- Log ingestion pipelines
+- Index management
+- SPL query development
+- Alert creation
+- Dashboard planning
+
+### Detection Engineering
+
+Skills developed:
+
+- Translating security events into detections
+- Creating SPL detection logic
+- Mapping detections to MITRE ATT&CK
+- Validating alerts
+- Reducing false positives
+- Documenting detection use cases
+
+## Lab Architecture
+
+```text
+Windows 11 Endpoint
+        |
+        v
+      Sysmon
+        |
+        v
+Splunk Universal Forwarder
+        |
+        v
+Splunk Enterprise
+        |
+        v
+ index=windows
+        |
+        v
+Detection Rules and Alerts
+```
+
+## Virtual Machines
+
+| VM | Purpose | Main Components |
+|---|---|---|
+| Windows 11 Endpoint | Endpoint monitoring | Sysmon, Splunk Universal Forwarder |
+| Ubuntu Server | SIEM platform | Splunk Enterprise |
+| Kali Linux | Security testing | Network and validation tools |
+
+## Virtualization Skills Practiced
+
+### VM Deployment
+
+- Installing operating systems in virtual environments
+- Configuring VM resources
+- Managing storage allocation
+- Creating reproducible lab environments
+
+### Network Configuration
+
+Implemented:
+
+- NAT networking
+- Host-only networking
+- Internal lab communication
+- Static IP planning
+
+Example:
+
+```text
+192.168.56.0/24
+
+Splunk Server:   192.168.56.30
+Windows Endpoint: 192.168.56.10
+Kali Linux:       192.168.56.104
+```
+
+### Lab Management
+
+- Creating snapshots before major changes
+- Testing configurations safely
+- Recovering from configuration issues
+- Maintaining an isolated security environment
+
+## Implemented Detection Use Cases
+
+| Detection | Sysmon Event ID | MITRE ATT&CK | Status |
+|---|---:|---|---|
+| Whoami Execution | 1 | T1033 — System Owner/User Discovery | Validated |
+| Registry Run Key Modification | 13 | T1547.001 — Registry Run Keys / Startup Folder | Validated |
+| PowerShell DNS Query | 22 | T1071.004 — Application Layer Protocol: DNS | Validated |
+| PowerShell Network Connection | 3 | T1071 — Application Layer Protocol | Validated |
+
+## Tools Used
+
+### Virtualization
+
+- Oracle VirtualBox
+
+### Operating Systems
+
+- Windows 11
+- Ubuntu Server
+- Kali Linux
+
+### Security Tools
+
+- Sysmon
+- Splunk Enterprise
+- Splunk Universal Forwarder
+
+### Frameworks
+
+- MITRE ATT&CK
+
+## Skills Demonstrated
+
+### Infrastructure
+
+- Virtual machine deployment
+- Network configuration
+- Linux and Windows administration
+- Security lab design
+
+### Blue Team
+
+- Endpoint monitoring
+- SIEM operations
+- Detection engineering
+- Threat hunting
+- Incident response
+
+### Security Engineering
+
+- MITRE ATT&CK mapping
+- SPL development
+- Security documentation
+- Evidence collection
+
+## Project Documentation
+
+### Planning and Architecture
+
+- [Project Plan](docs/01-plan.md)
+- [Architecture](docs/02-architektur.md)
+- [Setup Guide](docs/03-setup-guide.md)
+- [Detailed Setup Guide](docs/03_2-setup-guide-detailed.md)
+
+### Engineering and Operations
+
+- [Lessons Learned](docs/04-lessons-learned.md)
+- [Project Logbook](docs/05-logbuch.md)
+- [MITRE ATT&CK Mapping](docs/06-mitre-attack-mapping.md)
+- [Detection Use Cases](docs/07-detection-use-cases.md)
+- [Incident Response Workflow](docs/08-incident-response-workflow.md)
+- [Threat Hunting Queries](docs/09-threat-hunting-queries.md)
+- [Security Dashboard Design](docs/10-security-dashboard-design.md)
+- [Security Control Matrix](docs/11-security-control-matrix.md)
+- [Project Evidence Index](docs/12-project-evidence-index.md)
+- [GitHub Project Structure](docs/13-github-project-structure.md)
+
+## Validation Reports
+
+The project validation is separated into three layers:
+
+- [Sysmon Telemetry Validation](reports/sysmon_validation-results.md)
+- [Splunk Ingestion and Detection Validation](reports/splunk_validation-results.md)
+- [Alert Validation](reports/alerts_validation-results.md)
+
+```text
+Endpoint Activity
+        |
+        v
+Sysmon Telemetry Validation
+        |
+        v
+Splunk Ingestion and Detection Validation
+        |
+        v
+Scheduled Alert Validation
+```
+
+## Evidence Screenshots
+
+- [Architecture Evidence](screenshots/architecture/)
+- [Installation Evidence](screenshots/installation/)
+- [Sysmon Evidence](screenshots/sysmon/)
+- [Splunk Evidence](screenshots/splunk/)
+- [Alert Evidence](screenshots/alerts/)
+
+## Project Status
+
+Completed:
+
+- Virtual infrastructure
+- Windows endpoint
+- Splunk server
+- Sysmon integration
+- Universal Forwarder
+- Log collection
+- Detection rules
+- Alert validation
+- MITRE ATT&CK mapping
+- Threat hunting documentation
+- Incident response workflow
+- Validation reports
+- Screenshot evidence
+- Sigma rules for the four core detections
+
+## Future Improvements
+
+### Detection Expansion
+
+- Additional MITRE ATT&CK techniques
+- More Windows attack simulations
+- Further Sigma rule development
+
+### SOC Improvements
+
+- Threat intelligence integration
+- Automated enrichment
+- SOAR workflow simulation
+
+### Infrastructure Improvements
+
+- Additional endpoints
+- Active Directory integration
+- Enterprise-like network segmentation
+
+## Project Goal
+
+This project represents a practical learning journey through:
+
+```text
+Virtualization
+        +
+System Administration
+        +
+Security Monitoring
+        +
+SIEM Engineering
+        +
+Detection Development
+        +
+Threat Hunting
+        +
+Incident Response
+```
+
+The final result is a reproducible Blue Team Security Lab demonstrating practical cybersecurity skills.

@@ -1,0 +1,334 @@
+# 09 -- Threat Hunting Queries
+
+# Security Home Lab Threat Hunting
+
+## Overview
+
+This document contains proactive threat hunting queries developed for
+the Security Home Lab.
+
+Unlike detection alerts, threat hunting searches are performed to
+discover suspicious activity that may not yet have generated an alert.
+
+Threat Hunting Workflow:
+
+    Hypothesis
+        |
+        |
+    SPL Query
+        |
+        |
+    Event Analysis
+        |
+        |
+    Validation
+        |
+        |
+    Detection Improvement
+
+------------------------------------------------------------------------
+
+# 1. Suspicious PowerShell Execution Hunt
+
+## Objective
+
+Identify PowerShell activity with suspicious execution patterns.
+
+## Data Source
+
+Sysmon:
+
+    Event ID 1 - Process Creation
+
+Index:
+
+    windows
+
+## Hunting Logic
+
+Look for:
+
+-   PowerShell execution
+-   Encoded commands
+-   Download activity
+-   Hidden windows
+
+## SPL Query
+
+``` spl
+index=windows
+| spath
+| search Image="*\\powershell.exe"
+| search CommandLine="*-enc*" OR CommandLine="*download*" OR CommandLine="*IEX*"
+| table _time Computer User Image CommandLine ParentImage
+```
+
+## Investigation
+
+Check:
+
+-   User
+-   Parent process
+-   Command line
+-   Network activity
+
+------------------------------------------------------------------------
+
+# 2. PowerShell Network Hunting
+
+## Objective
+
+Find PowerShell processes communicating externally.
+
+## Data Source
+
+Sysmon:
+
+    Event ID 3 - Network Connection
+
+## SPL Query
+
+``` spl
+index=windows
+| spath
+| search Image="*\\powershell.exe"
+| table _time Computer Image DestinationIp DestinationPort Protocol
+```
+
+## Investigation
+
+Review:
+
+-   Destination IP
+-   Port
+-   Frequency
+-   User context
+
+Suspicious examples:
+
+-   Unknown external IPs
+-   Rare destinations
+-   Unexpected ports
+
+------------------------------------------------------------------------
+
+# 3. DNS Query Hunting
+
+## Objective
+
+Identify suspicious DNS activity.
+
+## Data Source
+
+Sysmon:
+
+    Event ID 22 - DNS Query
+
+## SPL Query
+
+``` spl
+index=windows
+| spath
+| search Image="*\\powershell.exe"
+| stats count by QueryName
+| sort -count
+```
+
+## Investigation
+
+Look for:
+
+-   Rare domains
+-   Suspicious naming patterns
+-   Newly observed domains
+
+------------------------------------------------------------------------
+
+# 4. Registry Persistence Hunting
+
+## Objective
+
+Find possible persistence mechanisms.
+
+## Data Source
+
+Sysmon:
+
+    Event ID 13 - Registry Value Set
+
+## SPL Query
+
+``` spl
+index=windows
+| spath
+| search TargetObject="*\\CurrentVersion\\Run*"
+| table _time Computer Image TargetObject Details
+```
+
+## Investigation
+
+Check:
+
+-   Modified key
+-   Executing process
+-   File location
+-   User
+
+------------------------------------------------------------------------
+
+# 5. New Executable File Creation Hunt
+
+## Objective
+
+Detect suspicious executable creation.
+
+## Data Source
+
+Sysmon:
+
+    Event ID 11 - File Create
+
+## SPL Query
+
+``` spl
+index=windows
+| spath
+| search TargetFilename="*.exe"
+| table _time Computer Image TargetFilename
+```
+
+## Investigation
+
+Review:
+
+-   File path
+-   Parent process
+-   User
+-   Hash reputation
+
+------------------------------------------------------------------------
+
+# 6. Process Creation Timeline
+
+## Objective
+
+Create a timeline of executed processes.
+
+## Data Source
+
+Sysmon:
+
+    Event ID 1
+
+## SPL Query
+
+``` spl
+index=windows
+| spath
+| stats count by Image
+| sort -count
+```
+
+## Use Case
+
+Useful for:
+
+-   Incident investigation
+-   Baseline creation
+-   Anomaly detection
+
+------------------------------------------------------------------------
+
+# 7. Rare Process Hunting
+
+## Objective
+
+Find uncommon processes on endpoints.
+
+## SPL Query
+
+``` spl
+index=windows
+| spath
+| stats count by Image Computer
+| sort count
+```
+
+## Investigation
+
+Investigate:
+
+-   Rare binaries
+-   User directories
+-   Temporary folders
+
+------------------------------------------------------------------------
+
+# 8. Network Connection Baseline
+
+## Objective
+
+Understand normal endpoint communication.
+
+## SPL Query
+
+``` spl
+index=windows
+| spath
+| stats count by DestinationIp DestinationPort Image
+| sort -count
+```
+
+## Use Case
+
+Helps identify:
+
+-   New connections
+-   Unexpected applications
+-   Possible C2 traffic
+
+------------------------------------------------------------------------
+
+# Threat Hunting Coverage
+
+  Area                Sysmon Event   Status
+  ------------------- -------------- -------------
+  Process Execution   Event ID 1     Implemented
+  Network Activity    Event ID 3     Implemented
+  File Creation       Event ID 11    Implemented
+  Registry Changes    Event ID 13    Implemented
+  DNS Activity        Event ID 22    Implemented
+
+------------------------------------------------------------------------
+
+# Detection Engineering Loop
+
+Threat hunting results can improve detections:
+
+    Threat Hunt
+        |
+        |
+    Suspicious Pattern Found
+        |
+        |
+    Create Detection
+        |
+        |
+    Validate
+        |
+        |
+    Add Alert
+
+------------------------------------------------------------------------
+
+# Future Hunting Expansion
+
+Planned:
+
+-   Authentication hunting
+-   Failed login analysis
+-   Service creation hunting
+-   Scheduled task analysis
+-   LOLBins detection
+-   Sigma rule conversion
+-   Threat intelligence enrichment
