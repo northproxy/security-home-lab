@@ -58,7 +58,7 @@ The final result should represent a professional Detection Engineer portfolio pr
 Status:
 
 ```text
-CORE SPL DETECTIONS COMPLETE — SIGMA COVERAGE PLANNED
+CORE SPL DETECTIONS COMPLETE — SIGMA COVERAGE COMPLETE
 ```
 
 Completed:
@@ -81,16 +81,12 @@ Completed:
 - [x] Sysmon validation report
 - [x] Splunk validation report
 - [x] Alert validation report
+- [x] Sigma rules for the four core detections — converted with sigma-cli/pySigma and validated against live Splunk data (see `sigma/README.md`)
 
 Not yet done (tracked honestly, not marked complete until true):
 
-- [ ] Sigma rules for the four core detections — file stubs exist in `sigma/windows/`, logic not yet written
-- [ ] `SECURITY.md` — currently empty
-- [ ] `splunk/` config files (`inputs.conf`, `props.conf`, `transforms.conf`, `saved-searches.md`, `README.md`, `dashboards/security-overview.md`) — currently empty
-- [ ] `sysmon/event-id-reference.md` — currently empty
-- [ ] `threat-hunting/hunt-queries.md` — currently empty
-- [ ] `sigma/windows/future-rules.md` — currently empty
-- [ ] `LICENSE` — placeholder text only, needs year + copyright holder
+- [ ] Sysmon field-extraction add-on — this lab currently extracts fields at search-time via `spath`/`eval` in every query (see `splunk/props.conf`); installing a proper add-on (e.g. Splunk Add-on for Sysmon) would remove that per-query overhead
+- [ ] Additional Sigma rules beyond the four core detections — Phase 2 T1059.001 PowerShell Encoded Command is in progress and must remain incomplete until live validation is finished (see `sigma/windows/future-rules.md`)
 
 Future development (beyond current scope):
 
@@ -102,6 +98,52 @@ Future development (beyond current scope):
 - Additional endpoints
 - Active Directory integration
 - Broader Sysmon config (file creation, image load, noise-reduction exclusions) — current config is intentionally narrow (3 process names) and should be documented as a known limitation, not the final state
+
+### Next Development Phase
+
+The next phase focuses first on repository consistency and technical cleanup, then on completing the first additional detection beyond the four validated core use cases.
+
+#### Repository Cleanup and Consistency
+
+- [ ] Normalize repository line endings and add `.gitattributes` so Markdown, YAML, XML, and Splunk configuration files use consistent LF endings.
+- [ ] Fix outdated or contradictory status statements across documentation, especially Sigma backlog and validation references.
+- [ ] Verify all Markdown links and evidence references remain valid in the published repository.
+- [ ] Replace placeholder content in `detections/windows/*.md` with complete detection documentation following Section 10.
+- [ ] Replace the current placeholder `LICENSE` content with the full MIT License text.
+- [ ] Keep screenshot evidence in `screenshots/` and continue validating referenced paths before publishing changes.
+
+#### Detection and Hunting Consistency
+
+- [ ] Update threat-hunting queries to use the same explicit Sysmon XML field extraction model as the validated SPL detections.
+- [ ] Remove assumptions that fields such as `Image`, `CommandLine`, `TargetObject`, `DestinationIp`, and `DestinationPort` exist as top-level searchable fields when they are only available through search-time extraction.
+- [ ] Review dashboard queries and replace any use of unavailable top-level fields such as `EventCode` with the actual Sysmon XML field structure or explicit extraction logic.
+- [ ] Keep detection, hunting, dashboard, and Sigma documentation aligned with the field-extraction model documented in `splunk/props.conf`.
+
+#### Phase 2 — T1059.001 PowerShell Encoded Command
+
+Current status:
+
+```text
+IN PROGRESS — NOT YET VALIDATED END-TO-END
+```
+
+Planned validation workflow:
+
+- [ ] Generate controlled encoded PowerShell activity.
+- [ ] Confirm Sysmon Process Creation telemetry (Event ID 1).
+- [ ] Confirm the event is ingested into `index=windows`.
+- [ ] Validate the SPL detection against live data.
+- [ ] Review false positives and tune the query if necessary.
+- [ ] Configure a scheduled Splunk alert.
+- [ ] Confirm the alert appears in Trigger History / Triggered Alerts.
+- [ ] Capture Sysmon, Splunk, and alert evidence.
+- [ ] Validate the Sigma rule conversion with sigma-cli/pySigma.
+- [ ] Confirm the converted Sigma query detects the same live event.
+- [ ] Add or update the corresponding validation documentation.
+- [ ] Promote `sigma/windows/powershell-encoded-command.yml` from `experimental` to `stable` only after successful live validation.
+- [ ] Update `README.md`, `PROJECT.md`, and `CHANGELOG.md` only after the implementation status is accurate.
+
+This phase should preserve the existing rule that evidence and validation must precede any claim that a detection is complete.
 
 ## 4. Lab Architecture
 
@@ -202,12 +244,12 @@ Practiced skills:
 
 | Detection | Objective | Sysmon Event ID | MITRE ATT&CK | Severity | Sigma Rule |
 |---|---|---:|---|---|---|
-| Whoami Execution | Detect user discovery activity | 1 | T1033 | Low | Planned |
-| Registry Run Key Modification | Detect persistence through Run Keys | 13 | T1547.001 | Medium | Planned |
-| PowerShell DNS Query | Detect PowerShell-generated DNS activity | 22 | T1071.004 | Medium | Planned |
-| PowerShell Network Connection | Detect PowerShell outbound communication | 3 | T1071 | Medium | Planned |
+| Whoami Execution | Detect user discovery activity | 1 | T1033 | Low | Validated |
+| Registry Run Key Modification | Detect persistence through Run Keys | 13 | T1547.001 | Medium | Validated |
+| PowerShell DNS Query | Detect PowerShell-generated DNS activity | 22 | T1071.004 | Medium | Validated |
+| PowerShell Network Connection | Detect PowerShell outbound communication | 3 | T1071 | Medium | Validated |
 
-All four are validated end-to-end at the SPL layer (see `reports/`). Sigma equivalents are not yet written — do not describe them as complete in README, CHANGELOG, or elsewhere until the logic in `sigma/windows/*.yml` is actually implemented and validated.
+All four are validated end-to-end at the SPL layer (see `reports/`), and the Sigma equivalents in `sigma/windows/*.yml` have been converted with sigma-cli/pySigma and confirmed against live Splunk data — see `sigma/README.md` for the validation method. Any future Sigma rules beyond these four must go through the same conversion-and-validation process before being described as complete.
 
 ## 7. Detection Engineering Workflow
 
@@ -224,7 +266,7 @@ Every detection follows this process:
 8. Capture evidence
 9. Document results
 10. Improve tuning
-11. (Planned) Port to Sigma and validate conversion
+11. Port to Sigma and validate conversion (completed for the four core detections; repeat for any new detection)
 ```
 
 ## 8. Repository Structure

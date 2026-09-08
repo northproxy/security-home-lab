@@ -143,7 +143,7 @@ Example:
 ```text
 192.168.56.0/24
 
-Splunk Server:   192.168.56.30
+Splunk Server:    192.168.56.30
 Windows Endpoint: 192.168.56.10
 Kali Linux:       192.168.56.104
 ```
@@ -159,12 +159,12 @@ Kali Linux:       192.168.56.104
 
 | Detection | Sysmon Event ID | MITRE ATT&CK | SPL Status | Sigma Status |
 |---|---:|---|---|---|
-| Whoami Execution | 1 | T1033 — System Owner/User Discovery | Validated | Planned |
-| Registry Run Key Modification | 13 | T1547.001 — Registry Run Keys / Startup Folder | Validated | Planned |
-| PowerShell DNS Query | 22 | T1071.004 — Application Layer Protocol: DNS | Validated | Planned |
-| PowerShell Network Connection | 3 | T1071 — Application Layer Protocol | Validated | Planned |
+| Whoami Execution | 1 | T1033 — System Owner/User Discovery | Validated | Validated |
+| Registry Run Key Modification | 13 | T1547.001 — Registry Run Keys / Startup Folder | Validated | Validated |
+| PowerShell DNS Query | 22 | T1071.004 — Application Layer Protocol: DNS | Validated | Validated |
+| PowerShell Network Connection | 3 | T1071 — Application Layer Protocol | Validated | Validated |
 
-All four detections are implemented and validated as SPL searches with scheduled Splunk alerts. Sigma-format equivalents are planned but not yet written — see `sigma/README.md` for current status.
+All four detections are implemented and validated both as SPL searches with scheduled Splunk alerts, and as Sigma rules converted and confirmed against live Splunk data — see `sigma/README.md` for the validation method.
 
 ## Tools Used
 
@@ -280,10 +280,11 @@ Completed:
 - Incident response workflow
 - Validation reports
 - Screenshot evidence
+- Sigma rules for the four core detections (converted and validated against live Splunk data — see `sigma/README.md`)
 
 Planned, not yet complete:
 
-- Sigma rules for the four core detections (file stubs exist in `sigma/windows/`, logic not yet written — see `sigma/README.md`)
+- Additional Sigma rules beyond the four core detections (see `sigma/windows/future-rules.md`)
 
 ## Future Improvements
 

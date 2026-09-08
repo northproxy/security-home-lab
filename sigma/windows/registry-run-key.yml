@@ -1,2 +1,38 @@
-# Status: planned
-# This rule has not yet been implemented or validated.
+title: Registry Run Key Modification Detected
+id: 3a7c1d4e-9f22-4b6a-8e0d-2c5f6b9a1e33
+status: stable
+description: |
+    Detects modification of Windows Registry Run/RunOnce keys, a common
+    technique for establishing persistence so a program executes at
+    user logon or system startup.
+references:
+    - detections/spl/queries.md  # Detection 2: Registry Run Key Modification
+    - reports/sysmon_validation-results.md
+    - reports/alerts_validation-results.md
+author: Security Home Lab
+date: 2026-07-22
+modified: 2026-07-23
+tags:
+    - attack.persistence
+    - attack.t1547.001
+logsource:
+    category: registry_event
+    product: windows
+detection:
+    selection:
+        TargetObject|contains: '\CurrentVersion\Run'
+    condition: selection
+falsepositives:
+    - Legitimate software installers registering startup entries
+      (e.g. updaters, agents, backup tools). Expected occasionally;
+      tune by adding a filter for known-good vendor paths if noisy.
+level: medium
+
+# ---
+# Validated 2026-07-23: converted with sigma-cli (pySigma splunk backend,
+# splunk_windows pipeline) to `TargetObject="*\\CurrentVersion\\Run*"`,
+# matching detections/spl/queries.md (Detection 2) exactly. The
+# converted SPL filter was combined with this lab's spath/eval
+# field-extraction scaffolding (no Sysmon field-extraction add-on is
+# installed — see splunk/props.conf) and confirmed to return the
+# expected "SecurityLabTest" Run key event against live Splunk data.

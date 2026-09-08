@@ -1,2 +1,38 @@
-# Status: planned
-# This rule has not yet been implemented or validated.
+title: Whoami Execution Detected
+id: 8f2f9b3e-2b41-4b1a-9d7e-1a4c9e2f7a01
+status: stable
+description: |
+    Detects execution of whoami.exe, commonly used for user/system context
+    discovery during both legitimate administration and early-stage
+    reconnaissance by an attacker.
+references:
+    - detections/spl/queries.md  # Detection 1: Whoami Execution
+    - reports/sysmon_validation-results.md
+    - reports/alerts_validation-results.md
+author: Security Home Lab
+date: 2026-07-22
+modified: 2026-07-23
+tags:
+    - attack.discovery
+    - attack.t1033
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\whoami.exe'
+    condition: selection
+falsepositives:
+    - Legitimate administrative or scripted use of whoami.exe (e.g. login
+      scripts, support diagnostics). Expected to be low-volume in most
+      environments; tune per-host if noisy.
+level: low
+
+# ---
+# Validated 2026-07-23: converted with sigma-cli (pySigma splunk backend,
+# splunk_windows pipeline) to `Image="*\\whoami.exe"`, matching
+# detections/spl/queries.md (Detection 1) exactly. The converted SPL
+# filter was combined with this lab's spath/eval field-extraction
+# scaffolding (no Sysmon field-extraction add-on is installed — see
+# splunk/props.conf) and confirmed to return the expected whoami.exe
+# execution event against live Splunk data.

@@ -8,7 +8,7 @@ These are **not started**. They're listed here so future work has a backlog inst
 
 | Rule (planned filename) | MITRE ATT&CK | Depends On |
 |---|---|---|
-| `powershell-encoded-command.yml` | T1059.001 | Existing Sysmon Event ID 1 coverage — no config change needed |
+| `powershell-encoded-command.yml` | T1059.001 | **In progress** (Phase 2, started 2026-08-09) — draft rule + SPL query written, pending live validation. See `detections/spl/queries.md` Detection 5 and `sigma/windows/powershell-encoded-command.yml`. |
 | `cmd-shell-execution.yml` | T1059.003 | Existing Sysmon Event ID 1 coverage |
 | `scheduled-task-creation.yml` | T1053.005 | Requires enabling Sysmon Event ID 1 for `schtasks.exe`/Event ID 4698 from Windows Security log |
 | `new-service-creation.yml` | T1543.003 | Requires Windows Security log Event ID 7045 |

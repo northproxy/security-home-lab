@@ -1,2 +1,40 @@
-# Status: planned
-# This rule has not yet been implemented or validated.
+title: PowerShell Network Connection Detected
+id: 1d4a8e2c-6f3b-4c9a-8d1e-3b7f9a2e6c55
+status: stable
+description: |
+    Detects outbound network connections initiated by powershell.exe.
+    Commonly seen with legitimate remote-management activity, but also a
+    frequent vector for command-and-control traffic once an attacker
+    gains code execution via PowerShell.
+references:
+    - detections/spl/queries.md  # Detection 4: PowerShell Network Connection
+    - reports/sysmon_validation-results.md
+    - reports/alerts_validation-results.md
+author: Security Home Lab
+date: 2026-07-22
+modified: 2026-07-23
+tags:
+    - attack.command_and_control
+    - attack.t1071
+logsource:
+    category: network_connection
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\powershell.exe'
+    condition: selection
+falsepositives:
+    - Legitimate remote management (e.g. Invoke-WebRequest against
+      internal update servers, module downloads from PowerShell
+      Gallery). Expected to require destination allow-listing before
+      running unattended outside a lab.
+level: medium
+
+# ---
+# Validated 2026-07-23: converted with sigma-cli (pySigma splunk backend,
+# splunk_windows pipeline) to `Image="*\\powershell.exe"`, matching
+# detections/spl/queries.md (Detection 4) exactly. The converted SPL
+# filter was combined with this lab's spath/eval field-extraction
+# scaffolding (no Sysmon field-extraction add-on is installed — see
+# splunk/props.conf) and confirmed to return the expected PowerShell
+# network connection event against live Splunk data.

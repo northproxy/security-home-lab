@@ -178,6 +178,10 @@ Check:
 
 # 5. New Executable File Creation Hunt
 
+## Status: Planned — not yet implemented
+
+This hunt requires Sysmon Event ID 11 (File Create), which is **not currently enabled** in `sysmon/sysmon-config.xml` (the current config only covers Event IDs 1, 3, 13, and 22). The query below is documented as a target design, not a validated, working hunt. See `sysmon/event-id-reference.md` for the tracked gap and the plan to close it.
+
 ## Objective
 
 Detect suspicious executable creation.
@@ -186,9 +190,9 @@ Detect suspicious executable creation.
 
 Sysmon:
 
-    Event ID 11 - File Create
+    Event ID 11 - File Create (not yet enabled in this lab)
 
-## SPL Query
+## SPL Query (untested against live data)
 
 ``` spl
 index=windows
@@ -199,12 +203,20 @@ index=windows
 
 ## Investigation
 
-Review:
+Review (once implemented):
 
 -   File path
 -   Parent process
 -   User
 -   Hash reputation
+
+## To Promote This Hunt to "Implemented"
+
+1. Add a `<FileCreate onmatch="include">` block to `sysmon/sysmon-config.xml`, scoped to reduce noise (e.g. `.exe`, `.dll`, `.ps1`, `.bat` extensions rather than every file write).
+2. Regenerate controlled test activity (create a test `.exe` on the endpoint).
+3. Confirm the event appears in the Sysmon Operational log and is ingested into `index=windows` in Splunk.
+4. Run the SPL query above against that data and confirm results.
+5. Update this section's status to "Implemented," and update the coverage table below and `sysmon/event-id-reference.md` to match.
 
 ------------------------------------------------------------------------
 
@@ -295,7 +307,7 @@ Helps identify:
   ------------------- -------------- -------------
   Process Execution   Event ID 1     Implemented
   Network Activity    Event ID 3     Implemented
-  File Creation       Event ID 11    Implemented
+  File Creation       Event ID 11    Planned — Sysmon config gap, see Section 5 above
   Registry Changes    Event ID 13    Implemented
   DNS Activity        Event ID 22    Implemented
 
@@ -325,6 +337,7 @@ Threat hunting results can improve detections:
 
 Planned:
 
+-   File Creation hunting (Event ID 11) — close the gap in Section 5 above
 -   Authentication hunting
 -   Failed login analysis
 -   Service creation hunting
