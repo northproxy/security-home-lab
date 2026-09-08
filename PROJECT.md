@@ -105,7 +105,7 @@ The next phase focuses first on repository consistency and technical cleanup, th
 
 #### Repository Cleanup and Consistency
 
-- [ ] Normalize repository line endings and add `.gitattributes` so Markdown, YAML, XML, and Splunk configuration files use consistent LF endings.
+- [x] Normalize repository line endings and add `.gitattributes` so Markdown, YAML, XML, and Splunk configuration files use consistent LF endings.
 - [ ] Fix outdated or contradictory status statements across documentation, especially Sigma backlog and validation references.
 - [ ] Verify all Markdown links and evidence references remain valid in the published repository.
 - [ ] Replace placeholder content in `detections/windows/*.md` with complete detection documentation following Section 10.
@@ -114,10 +114,10 @@ The next phase focuses first on repository consistency and technical cleanup, th
 
 #### Detection and Hunting Consistency
 
-- [ ] Update threat-hunting queries to use the same explicit Sysmon XML field extraction model as the validated SPL detections.
-- [ ] Remove assumptions that fields such as `Image`, `CommandLine`, `TargetObject`, `DestinationIp`, and `DestinationPort` exist as top-level searchable fields when they are only available through search-time extraction.
+- [x] Update threat-hunting queries to use the same explicit Sysmon XML field extraction model as the validated SPL detections.
+- [x] Remove assumptions that fields such as `Image`, `CommandLine`, `TargetObject`, `DestinationIp`, and `DestinationPort` exist as top-level searchable fields when they are only available through search-time extraction.
 - [ ] Review dashboard queries and replace any use of unavailable top-level fields such as `EventCode` with the actual Sysmon XML field structure or explicit extraction logic.
-- [ ] Keep detection, hunting, dashboard, and Sigma documentation aligned with the field-extraction model documented in `splunk/props.conf`.
+- [ ] Keep detection, hunting, dashboard, and Sigma documentation aligned with the field-extraction model documented in `splunk/props.conf` — hunting documentation is aligned; dashboard review is still pending.
 
 #### Phase 2 — T1059.001 PowerShell Encoded Command
 
@@ -289,7 +289,8 @@ SECURITY-HOME-LAB
 │   ├── architecture/
 │   ├── installation/
 │   ├── splunk/
-│   └── sysmon/
+│   ├── sysmon/
+│   └── threat-hunting/
 ├── sigma/
 ├── splunk/
 ├── sysmon/
@@ -397,17 +398,34 @@ Future additions may include:
 
 ## 13. Threat Hunting Capability
 
-Current hunts (documented in `docs/09-threat-hunting-queries.md`):
+Current hunts are documented in `docs/09-threat-hunting-queries.md`, with a copy/paste quick-reference in `threat-hunting/hunt-queries.md`.
 
-- Suspicious PowerShell
-- Encoded commands
-- DNS anomalies
-- Network connections
+Implemented hunts include:
+
+- Suspicious PowerShell execution
+- PowerShell network activity
+- DNS activity
 - Registry persistence
-- Rare processes
-- File creation
+- Process creation timeline
+- Rare process hunting
+- Network connection baseline
 
-Note: `threat-hunting/hunt-queries.md` is currently empty and should either be populated with the queries above or removed to avoid an empty, misleading file.
+Planned:
+
+- File creation hunting (Sysmon Event ID 11 is not yet enabled)
+
+The hunting layer now uses the same explicit Sysmon XML search-time extraction model as the validated SPL detections. The extraction pattern has been verified against live Sysmon Event IDs 1, 3, 13, and 22.
+
+Live validation completed on 2026-09-08:
+
+| Hunt | Sysmon Event ID | Result | Evidence |
+|---|---:|---|---|
+| Suspicious PowerShell Execution | 1 | PASS | `screenshots/threat-hunting/powershell-execution-hunt.png` |
+| PowerShell Network Hunting | 3 | PASS | `screenshots/threat-hunting/powershell-network-hunt.png` |
+| Registry Persistence Hunting | 13 | PASS | `screenshots/threat-hunting/registry-persistence-hunt.png` |
+| Network Connection Baseline | 3 | PASS | `screenshots/threat-hunting/network-connection-baseline.png` |
+
+The registry persistence hunt intentionally uses `CurrentVersion\\Run*`, so it also matches `RunOnce` paths. The network baseline may include benign background traffic such as OneDrive and should be interpreted as baseline context rather than suspicious activity by itself.
 
 ```text
 Hypothesis
