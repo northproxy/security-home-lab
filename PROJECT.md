@@ -116,8 +116,15 @@ The next phase focuses first on repository consistency and technical cleanup, th
 
 - [x] Update threat-hunting queries to use the same explicit Sysmon XML field extraction model as the validated SPL detections.
 - [x] Remove assumptions that fields such as `Image`, `CommandLine`, `TargetObject`, `DestinationIp`, and `DestinationPort` exist as top-level searchable fields when they are only available through search-time extraction.
-- [ ] Review dashboard queries and replace any use of unavailable top-level fields such as `EventCode` with the actual Sysmon XML field structure or explicit extraction logic.
-- [ ] Keep detection, hunting, dashboard, and Sigma documentation aligned with the field-extraction model documented in `splunk/props.conf` — hunting documentation is aligned; dashboard review is still pending.
+- [x] Review dashboard queries and replace unavailable top-level fields such as `EventCode` with the actual Sysmon XML field structure or explicit extraction logic.
+- [x] Keep detection, hunting, dashboard, and Sigma documentation aligned with the field-extraction model documented in `splunk/props.conf` for the currently implemented hunting and dashboard content.
+
+Validation completed on 2026-09-08:
+
+- Threat-hunting XML extraction validated against live Sysmon Event IDs 1, 3, 13, and 22.
+- Live hunts validated for suspicious PowerShell execution, PowerShell network activity, registry persistence, and the network connection baseline.
+- The Security Overview dashboard was corrected to use `Event.System.EventID` after `spath` instead of the unavailable top-level `EventCode` field.
+- The revised dashboard query returned live 24-hour counts for all four core Sysmon Event IDs: 1, 3, 13, and 22.
 
 #### Phase 2 — T1059.001 PowerShell Encoded Command
 
