@@ -163,8 +163,9 @@ Kali Linux:       192.168.56.104
 | Registry Run Key Modification | 13 | T1547.001 — Registry Run Keys / Startup Folder | Validated | Validated |
 | PowerShell DNS Query | 22 | T1071.004 — Application Layer Protocol: DNS | Validated | Validated |
 | PowerShell Network Connection | 3 | T1071 — Application Layer Protocol | Validated | Validated |
+| PowerShell Encoded Command | 1 | T1059.001 — Command and Scripting Interpreter: PowerShell | Validated | Validated |
 
-All four detections are implemented and validated both as SPL searches with scheduled Splunk alerts, and as Sigma rules converted and confirmed against live Splunk data — see `sigma/README.md` for the validation method.
+All five detections are implemented and validated both as SPL searches with scheduled Splunk alerts, and as Sigma rules converted and confirmed against live Splunk data — see `sigma/README.md` for the validation method.
 
 ## Tools Used
 
@@ -204,6 +205,8 @@ All four detections are implemented and validated both as SPL searches with sche
 - Detection engineering
 - Threat hunting
 - Incident response
+- Live validation of hunting logic against Sysmon telemetry
+- Baseline analysis of benign versus controlled network activity
 
 ### Security Engineering
 
@@ -262,6 +265,7 @@ Scheduled Alert Validation
 - [Sysmon Evidence](screenshots/sysmon/)
 - [Splunk Evidence](screenshots/splunk/)
 - [Alert Evidence](screenshots/alerts/)
+- [Threat Hunting Evidence](screenshots/threat-hunting/)
 
 ## Project Status
 
@@ -277,14 +281,33 @@ Completed:
 - Alert validation
 - MITRE ATT&CK mapping
 - Threat hunting documentation
+- Live validation of key threat-hunting queries against Sysmon Event IDs 1, 3, and 13
+- Security Overview dashboard query correction and live validation using `Event.System.EventID` after `spath`
 - Incident response workflow
 - Validation reports
-- Screenshot evidence
-- Sigma rules for the four core detections (converted and validated against live Splunk data — see `sigma/README.md`)
+- Screenshot evidence, including threat-hunting evidence
+- Sigma rules for all five validated detections (converted and validated against live Splunk data — see `sigma/README.md`)
+- Phase 2: T1059.001 PowerShell Encoded Command — validated end-to-end with Sysmon Event ID 1, Splunk detection, scheduled alert, evidence capture, and Sigma conversion/live parity validation
 
 Planned, not yet complete:
 
-- Additional Sigma rules beyond the four core detections (see `sigma/windows/future-rules.md`)
+- Additional Sigma rules beyond the five validated detections (see `sigma/windows/future-rules.md`)
+
+## Threat Hunting and Dashboard Validation
+
+The hunting layer and Security Overview dashboard were aligned with the lab's real Sysmon XML field model.
+
+Validated on 2026-09-08:
+
+- Suspicious PowerShell execution hunt — PASS
+- PowerShell network hunt — PASS
+- Registry persistence hunt — PASS
+- Network connection baseline — PASS
+- Security Overview detection-relevant activity query — PASS
+
+The working pattern is to run `spath` first and then extract/filter on `Event.System.EventID` and Sysmon `EventData` values. The dashboard no longer relies on the unavailable top-level `EventCode` field.
+
+Evidence is stored under `screenshots/threat-hunting/`.
 
 ## Future Improvements
 

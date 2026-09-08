@@ -81,16 +81,16 @@ Completed:
 - [x] Sysmon validation report
 - [x] Splunk validation report
 - [x] Alert validation report
-- [x] Sigma rules for the four core detections — converted with sigma-cli/pySigma and validated against live Splunk data (see `sigma/README.md`)
+- [x] Sigma rules for the five validated detections — converted with sigma-cli/pySigma and validated against live Splunk data (see `sigma/README.md`)
 
 Not yet done (tracked honestly, not marked complete until true):
 
 - [ ] Sysmon field-extraction add-on — this lab currently extracts fields at search-time via `spath`/`eval` in every query (see `splunk/props.conf`); installing a proper add-on (e.g. Splunk Add-on for Sysmon) would remove that per-query overhead
-- [ ] Additional Sigma rules beyond the four core detections — Phase 2 T1059.001 PowerShell Encoded Command is in progress and must remain incomplete until live validation is finished (see `sigma/windows/future-rules.md`)
+- [ ] Additional Sigma rules beyond the five validated detections (see `sigma/windows/future-rules.md`)
 
 Future development (beyond current scope):
 
-- Additional detections (e.g. T1059.001 PowerShell obfuscation, scheduled tasks, LSASS access)
+- Additional detections (e.g. T1059.003 Windows Command Shell, scheduled tasks, LSASS access)
 - More MITRE ATT&CK coverage
 - Automated enrichment
 - SOAR simulation
@@ -101,7 +101,7 @@ Future development (beyond current scope):
 
 ### Next Development Phase
 
-The next phase focuses first on repository consistency and technical cleanup, then on completing the first additional detection beyond the four validated core use cases.
+The next phase focuses on repository consistency and technical cleanup, followed by additional detection development beyond the five validated use cases.
 
 #### Repository Cleanup and Consistency
 
@@ -131,24 +131,24 @@ Validation completed on 2026-09-08:
 Current status:
 
 ```text
-IN PROGRESS — NOT YET VALIDATED END-TO-END
+COMPLETE — VALIDATED END-TO-END
 ```
 
 Planned validation workflow:
 
-- [ ] Generate controlled encoded PowerShell activity.
-- [ ] Confirm Sysmon Process Creation telemetry (Event ID 1).
-- [ ] Confirm the event is ingested into `index=windows`.
-- [ ] Validate the SPL detection against live data.
-- [ ] Review false positives and tune the query if necessary.
-- [ ] Configure a scheduled Splunk alert.
-- [ ] Confirm the alert appears in Trigger History / Triggered Alerts.
-- [ ] Capture Sysmon, Splunk, and alert evidence.
-- [ ] Validate the Sigma rule conversion with sigma-cli/pySigma.
-- [ ] Confirm the converted Sigma query detects the same live event.
-- [ ] Add or update the corresponding validation documentation.
-- [ ] Promote `sigma/windows/powershell-encoded-command.yml` from `experimental` to `stable` only after successful live validation.
-- [ ] Update `README.md`, `PROJECT.md`, and `CHANGELOG.md` only after the implementation status is accurate.
+- [x] Generate controlled encoded PowerShell activity.
+- [x] Confirm Sysmon Process Creation telemetry (Event ID 1).
+- [x] Confirm the event is ingested into `index=windows`.
+- [x] Validate the SPL detection against live data.
+- [x] Review false positives and tune the query if necessary.
+- [x] Configure a scheduled Splunk alert.
+- [x] Confirm the alert appears in Trigger History / Triggered Alerts.
+- [x] Capture Sysmon, Splunk, and alert evidence.
+- [x] Validate the Sigma rule conversion with sigma-cli/pySigma.
+- [x] Confirm the converted Sigma query detects the same live event.
+- [x] Add or update the corresponding validation documentation.
+- [x] Promote `sigma/windows/powershell-encoded-command.yml` from `experimental` to `stable` only after successful live validation.
+- [x] Update `README.md`, `PROJECT.md`, and `CHANGELOG.md` only after the implementation status is accurate.
 
 This phase should preserve the existing rule that evidence and validation must precede any claim that a detection is complete.
 
@@ -211,7 +211,7 @@ windows
 
 Purpose:
 
-Provide endpoint telemetry for the four implemented detections.
+Provide endpoint telemetry for the five implemented detections.
 
 Current scope (intentionally narrow — see Section 3):
 
@@ -255,8 +255,9 @@ Practiced skills:
 | Registry Run Key Modification | Detect persistence through Run Keys | 13 | T1547.001 | Medium | Validated |
 | PowerShell DNS Query | Detect PowerShell-generated DNS activity | 22 | T1071.004 | Medium | Validated |
 | PowerShell Network Connection | Detect PowerShell outbound communication | 3 | T1071 | Medium | Validated |
+| PowerShell Encoded Command | Detect encoded PowerShell execution | 1 | T1059.001 | Medium | Validated |
 
-All four are validated end-to-end at the SPL layer (see `reports/`), and the Sigma equivalents in `sigma/windows/*.yml` have been converted with sigma-cli/pySigma and confirmed against live Splunk data — see `sigma/README.md` for the validation method. Any future Sigma rules beyond these four must go through the same conversion-and-validation process before being described as complete.
+All five are validated end-to-end at the SPL layer (see `reports/`), and the Sigma equivalents in `sigma/windows/*.yml` have been converted with sigma-cli/pySigma and confirmed against live Splunk data — see `sigma/README.md` for the validation method. Any future Sigma rules beyond these five must go through the same conversion-and-validation process before being described as complete.
 
 ## 7. Detection Engineering Workflow
 
@@ -273,7 +274,7 @@ Every detection follows this process:
 8. Capture evidence
 9. Document results
 10. Improve tuning
-11. Port to Sigma and validate conversion (completed for the four core detections; repeat for any new detection)
+11. Port to Sigma and validate conversion (completed for all five validated detections; repeat for any new detection)
 ```
 
 ## 8. Repository Structure
@@ -392,10 +393,10 @@ Current techniques:
 | T1547.001 | Registry Run Keys / Startup Folder | Persistence |
 | T1071 | Application Layer Protocol | Command and Control |
 | T1071.004 | Application Layer Protocol: DNS | Command and Control |
+| T1059.001 | Command and Scripting Interpreter: PowerShell | Execution |
 
 Future additions may include:
 
-- T1059.001 — PowerShell
 - T1059.003 — Windows Command Shell
 - Scheduled Tasks
 - Services
